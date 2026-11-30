@@ -1,0 +1,11 @@
+model,default_model,test_acc_all,test_acc_all_ci,test_acc_clear_gap,test_acc_clear_gap_ci,test_brier,test_mae,val_acc_all,val_acc_clear_gap,note
+baseline_random,False,0.4967,"[0.487, 0.507]",0.5023,"[0.485, 0.520]",0.25,,0.495,0.497,
+baseline_simple_rule,False,0.5361,"[0.527, 0.545]",0.5713,"[0.555, 0.586]",0.2472,,0.5382,0.5754,
+baseline_longest,False,0.5237,"[0.513, 0.535]",0.5507,"[0.532, 0.570]",0.2487,,0.5262,0.556,
+baseline_logreg_features_untuned,False,0.5595,"[0.549, 0.570]",0.6247,"[0.604, 0.644]",0.2447,,0.5546,0.6049,
+logreg,False,0.5598,"[0.549, 0.571]",0.6262,"[0.605, 0.646]",0.2447,,0.5555,0.6061,
+tfidf_ridge,True,0.5964,"[0.586, 0.607]",0.6948,"[0.677, 0.711]",0.2344,0.2312,0.6065,0.7144,"MODÈLE PAR DÉFAUT, choisi sur VAL (results/model_choice.md), pas sur test. Les 4 modèles sont présentés pour qu'une autre personne puisse en préférer un autre sans refaire le test."
+catboost,False,0.5559,"[0.545, 0.567]",0.613,"[0.593, 0.633]",0.2451,0.234,0.5627,0.6187,
+distilbert,False,,,,,,,,,"NON ENTRAÎNÉ ICI (pas de GPU). Après Colab : python src/model_distilbert.py --score_test --name distilbert, puis python src/step8_add_distilbert.py"
+baseline_zero (MAE),,,,,,,0.2357,,,MAE de la prédiction 0 pour tous
+noise_ceiling,,0.81,,0.98,,,,0.81,0.98,plafond estimé dans FINDINGS.md

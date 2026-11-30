@@ -1,0 +1,5 @@
+model,acc_all,acc_all_lo,acc_all_hi,acc_clear,acc_clear_lo,acc_clear_hi
+random,0.495,0.4849,0.5044,0.497,0.4789,0.5141
+simple_rule,0.5382,0.5299,0.5468,0.5754,0.56,0.5923
+longest,0.5262,0.5158,0.5361,0.556,0.5358,0.5744
+logreg_features_untuned,0.5546,0.5443,0.5651,0.6049,0.5853,0.6249
