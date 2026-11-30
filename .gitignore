@@ -2,3 +2,16 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# HeadlineIQ modeling
+models/distilbert*.pt
+src/catboost_info/
+__pycache__/
+.pytest_cache/
+results/baselines_archive/
+results/extra/
+results/scores_*_test.csv
+results/scores_baseline_*
+results/pwin_baseline_*
+results/loss_distilbert_quick*
+results/distilbert_quick_log.txt

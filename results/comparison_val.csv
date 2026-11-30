@@ -1,0 +1,9 @@
+model,acc_all,acc_all_ci,acc_clear_gap,acc_clear_gap_ci,brier,mae,mae_zero_baseline,train_time_s,readability
+baseline_random,0.495,"[0.485, 0.504]",0.497,"[0.479, 0.514]",0.25,,0.2392,0.0,haute
+baseline_simple_rule,0.5382,"[0.530, 0.547]",0.5754,"[0.560, 0.592]",0.2466,,0.2392,0.0,haute
+baseline_longest,0.5262,"[0.516, 0.536]",0.556,"[0.536, 0.574]",0.2486,,0.2392,0.0,haute
+baseline_logreg_features_untuned,0.5546,"[0.544, 0.565]",0.6049,"[0.585, 0.625]",0.244,,0.2392,0.0,haute
+logreg,0.5555,"[0.545, 0.566]",0.6061,"[0.586, 0.626]",0.244,,0.2392,0.1065,haute
+tfidf_ridge,0.6065,"[0.596, 0.617]",0.7144,"[0.695, 0.731]",0.2322,0.2339,0.2392,0.848,moyenne
+catboost,0.5627,"[0.553, 0.574]",0.6187,"[0.600, 0.640]",0.2443,0.2374,0.2392,0.7346,moyenne
+noise_ceiling,0.81,,0.98,,,,,,-

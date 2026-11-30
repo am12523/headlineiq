@@ -1,0 +1,29 @@
+model,params,val_acc_all,val_acc_clear_gap,val_mae
+logreg,"{'C': 0.001, 'penalty': 'l2', 'weighted': False}",0.5551,0.6071,0.2852
+logreg,"{'C': 0.01, 'penalty': 'l2', 'weighted': False}",0.5554,0.6055,0.2893
+logreg,"{'C': 0.1, 'penalty': 'l2', 'weighted': False}",0.5548,0.6047,0.29
+logreg,"{'C': 1, 'penalty': 'l2', 'weighted': False}",0.5546,0.6049,0.29
+logreg,"{'C': 10, 'penalty': 'l2', 'weighted': False}",0.5546,0.6049,0.29
+logreg,"{'C': 0.01, 'penalty': 'l2', 'weighted': True}",0.5547,0.6077,0.2897
+logreg,"{'C': 0.001, 'penalty': 'l1', 'weighted': False}",0.5539,0.6025,0.2514
+logreg,"{'C': 0.01, 'penalty': 'l1', 'weighted': False}",0.554,0.6045,0.2833
+logreg,"{'C': 0.1, 'penalty': 'l1', 'weighted': False}",0.5555,0.6061,0.2886
+logreg,"{'C': 1, 'penalty': 'l1', 'weighted': False}",0.555,0.6047,0.2899
+logreg,"{'C': 10, 'penalty': 'l1', 'weighted': False}",0.5546,0.6049,0.29
+tfidf_ridge,"{'alpha': 1, 'min_df': 5, 'ngram': (1, 1), 'use_feats': True}",0.5912,0.6832,0.2439
+tfidf_ridge,"{'alpha': 10, 'min_df': 5, 'ngram': (1, 1), 'use_feats': True}",0.6048,0.7106,0.2335
+tfidf_ridge,"{'alpha': 100, 'min_df': 5, 'ngram': (1, 1), 'use_feats': True}",0.5912,0.6765,0.2345
+tfidf_ridge,"{'alpha': 1000, 'min_df': 5, 'ngram': (1, 1), 'use_feats': True}",0.5657,0.6238,0.2371
+tfidf_ridge,"{'alpha': 10000, 'min_df': 5, 'ngram': (1, 1), 'use_feats': True}",0.5574,0.6072,0.2377
+tfidf_ridge,"{'alpha': 10, 'min_df': 2, 'ngram': (1, 1), 'use_feats': True}",0.605,0.7079,0.2335
+tfidf_ridge,"{'alpha': 10, 'min_df': 20, 'ngram': (1, 1), 'use_feats': True}",0.6028,0.7033,0.2338
+tfidf_ridge,"{'alpha': 10, 'min_df': 2, 'ngram': (1, 2), 'use_feats': True}",0.6065,0.7144,0.2339
+tfidf_ridge,"{'alpha': 10, 'min_df': 2, 'ngram': (1, 2), 'use_feats': False}",0.5952,0.6963,0.2348
+catboost,"{'depth': 4, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'iters': 168}",0.5574,0.6193,0.2375
+catboost,"{'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'iters': 160}",0.5624,0.6156,0.2374
+catboost,"{'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'iters': 117}",0.5582,0.6114,0.2377
+catboost,"{'depth': 6, 'learning_rate': 0.03, 'l2_leaf_reg': 3, 'iters': 372}",0.5587,0.6162,0.2375
+catboost,"{'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'iters': 149}",0.5619,0.6144,0.2375
+catboost,"{'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'iters': 154}",0.5627,0.6187,0.2374
+catboost,"{'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'loss': 'YetiRank', 'iters': 129}",0.5591,0.617,0.3342
+distilbert,"{'lr': 5e-05, 'epochs': 2, 'with_feats': False, 'quick': True}",0.6082,0.7071,0.2333
