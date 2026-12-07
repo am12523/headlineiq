@@ -1,0 +1,9 @@
+name,traffic,short,full,gap_scale,confidence_scale
+main,10000,1000,4000,1.0,1.0
+low_traffic,2000,200,800,1.0,1.0
+high_traffic,20000,2000,8000,1.0,1.0
+smaller_pilots,10000,500,2000,1.0,1.0
+larger_pilots,10000,2000,6000,1.0,1.0
+smaller_ctr_gaps,10000,1000,4000,0.5,1.0
+larger_ctr_gaps,10000,1000,4000,1.5,1.0
+lower_confidence,10000,1000,4000,1.0,0.75
