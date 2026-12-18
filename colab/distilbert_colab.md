@@ -1,38 +1,38 @@
-# DistilBERT sur Google Colab — cellules prêtes à copier
+# DistilBERT on Google Colab: cells to copy
 
-Prérequis : Colab > Exécution > Modifier le type d'exécution > **GPU T4**.
-Le split test n'est chargé que dans la DERNIÈRE cellule, une seule fois, avec le modèle retenu.
+Before you start: Colab > Runtime > Change runtime type > **T4 GPU**.
+The test split is only loaded in the LAST cell, once, with the chosen model.
 
-## Cellule 1 — installer et récupérer le projet
+## Cell 1: install and load the project
 ```python
 !pip -q install transformers vaderSentiment catboost
 from google.colab import drive; drive.mount('/content/drive')
-# Mets le dossier headlineiq/ (avec data/cleaned/, src/, models/, results/) dans ton Drive :
+# Put the headlineiq/ folder (with data/cleaned/, src/, models/, results/) in your Drive:
 %cd /content/drive/MyDrive/headlineiq/src
-import torch; print("GPU :", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else "")
+import torch; print("GPU:", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else "")
 ```
 
-## Cellule 2 — essai rapide (3 000 / 1 000 titres, ~1 min sur GPU)
+## Cell 2: quick check (3,000 / 1,000 headlines, about 1 min on GPU)
 ```python
 !python model_distilbert.py --quick --lr 5e-5 --epochs 2
 from IPython.display import Image; Image("../results/loss_distilbert_quick.png")
 ```
 
-## Cellule 3 — réglage sur tout le train (≈ 4 à 8 min par run sur T4), un paramètre à la fois
+## Cell 3: tuning on the full train set (about 4 to 8 min per run on a T4), one setting at a time
 ```python
 for lr in ["2e-5", "5e-5"]:
     !python model_distilbert.py --lr {lr} --epochs 2
 !tail -n 4 ../results/tuning_log.csv
 ```
-Garde le meilleur lr (colonne val_acc_all), puis :
+Keep the best learning rate (column `val_acc_all`), then:
 ```python
-BEST_LR = "2e-5"   # <- à remplacer par le meilleur
+BEST_LR = "2e-5"   # <- replace with the best one
 !python model_distilbert.py --lr {BEST_LR} --epochs 3
-!python model_distilbert.py --lr {BEST_LR} --epochs 3 --with_feats   # variante 20 features avant la tête
+!python model_distilbert.py --lr {BEST_LR} --epochs 3 --with_feats   # variant with the 20 features before the head
 !tail -n 6 ../results/tuning_log.csv
 ```
 
-## Cellule 4 — figer le meilleur run sous le nom « distilbert » (choix sur VAL uniquement)
+## Cell 4: save the best run as "distilbert" (chosen on VAL only)
 ```python
 import pandas as pd, shutil, json
 log = pd.read_csv("../results/tuning_log.csv"); log = log[(log.model == "distilbert") & ~log.params.str.contains("'quick': True")]
@@ -43,18 +43,18 @@ for ext in [".pt", "_info.json"]: shutil.copy(f"../models/{name}{ext}", f"../mod
 shutil.copy(f"../results/scores_{name}.csv", "../results/scores_distilbert.csv")
 ```
 
-## Cellule 5 — calibration + comparaison val (mêmes scripts que les autres modèles)
+## Cell 5: calibration + validation comparison (same scripts as the other models)
 ```python
 !python evaluate.py --all
 ```
 
-## Cellule 6 — TEST FINAL DistilBERT (une seule fois, aucun réglage après)
+## Cell 6: FINAL DistilBERT TEST (once only, no tuning afterwards)
 ```python
 !python model_distilbert.py --score_test --name distilbert
 !python step8_add_distilbert.py
 ```
 
-## À me renvoyer (copier dans le dossier du projet)
-- `models/distilbert.pt`, `models/distilbert_info.json` (temps d'entraînement), `models/calibration_distilbert.joblib`
+## Files to copy back into the project folder
+- `models/distilbert.pt` (too big for GitHub, keep it locally), `models/distilbert_info.json` (training time), `models/calibration_distilbert.joblib`
 - `results/scores_distilbert.csv`, `results/scores_distilbert_test.csv`, `results/pwin_distilbert.csv`
 - `results/tuning_log.csv`, `results/loss_distilbert*.png`, `results/final_test.csv`, `results/comparison_val.csv`

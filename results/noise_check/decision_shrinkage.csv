@@ -1,0 +1,13 @@
+truth,policy,clicks_per_1000,ci_low,ci_high
+raw observed CTRs (as presented),always publish,12.434044830016155,,
+raw observed CTRs (as presented),always short test,12.588598548969946,,
+raw observed CTRs (as presented),always longer test,12.477919262687644,,
+raw observed CTRs (as presented),confidence rule (55% / 70%),12.671375026000485,,
+raw observed CTRs (as presented),original 55% / 70% rule,12.671375026000485,,
+raw observed CTRs (as presented),rule minus best fixed (always short test),0.082776477030538,0.05087713540180987,0.11296920472072593
+shrunk CTRs (noise-reduced),always publish,12.24499444639747,,
+shrunk CTRs (noise-reduced),always short test,12.205574943401274,,
+shrunk CTRs (noise-reduced),always longer test,12.185336491266064,,
+shrunk CTRs (noise-reduced),confidence rule (55% / 65%),12.348510309435682,,
+shrunk CTRs (noise-reduced),original 55% / 70% rule,12.311293491289954,,
+shrunk CTRs (noise-reduced),rule minus best fixed (always publish),0.10351586303821253,0.04690025855228467,0.15820932565111304
